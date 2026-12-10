@@ -107,7 +107,7 @@ Doğru yaklaşım: **24-48 saat içinde kademeli düşürme.** Saatlik düşüş
         date: "2026-04-18",
         readTime: "12 dk",
         coverImage: "/images/evde-doktor-hizmetleri.png",
-        meta_title: "İstanbul'da Otelde Hasta Oldum | Evde Sağlık Hizmeti | City in Health",
+        meta_title: "İstanbul'da Otelde Hasta Oldum: Otelde Sağlık Hizmeti",
         meta_description: "İstanbul'da turist olarak hastalandınız mı? Otel ve Airbnb'ye gelen doktor, hemşire ve serum hizmeti. 7/24, 39 ilçe, İngilizce destek. Home health in Istanbul.",
         tags: ["istanbul turist sağlık", "otelde serum", "istanbul home health", "tourist doctor istanbul", "evde doktor"],
         content: `## Otel ve Airbnb'de Hastalandım: İstanbul'da Turistler İçin Evde (Otelde) Sağlık Hizmeti

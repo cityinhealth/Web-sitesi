@@ -22,6 +22,8 @@ interface SchemaMarkupProps {
     pageUrl?: string;
     breadcrumbs?: BreadcrumbItem[];
     blogPosting?: BlogPostingData;
+    /** Site geneli Organization + WebSite semasini bas (yalnizca layout'ta). */
+    global?: boolean;
 }
 
 export default function SchemaMarkup({
@@ -32,12 +34,15 @@ export default function SchemaMarkup({
     pageUrl,
     breadcrumbs,
     blogPosting,
+    global = false,
 }: SchemaMarkupProps) {
+    // Organization/WebSite semasi layout'ta bir kez basilir; ilce sayfalari kendi LocalBusiness kaydini ekler.
+    const showBase = global || type === "LocalBusiness";
     const baseSchema = {
         "@context": "https://schema.org",
         "@type": type === "LocalBusiness" ? "LocalBusiness" : "MedicalOrganization",
-        "@id": `${SITE_CONFIG.url}/#organization`,
-        name: SITE_CONFIG.name,
+        "@id": type === "LocalBusiness" && pageUrl ? `${pageUrl}#localbusiness` : `${SITE_CONFIG.url}/#organization`,
+        name: type === "LocalBusiness" && pageName ? `${SITE_CONFIG.name} - ${pageName}` : SITE_CONFIG.name,
         alternateName: ["City in Health", "cityinhealth", "City in Health Evde Sağlık"],
         description: pageDescription || SITE_CONFIG.description,
         url: pageUrl || SITE_CONFIG.url,
@@ -146,11 +151,6 @@ export default function SchemaMarkup({
         publisher: {
             "@id": `${SITE_CONFIG.url}/#organization`,
         },
-        potentialAction: {
-            "@type": "SearchAction",
-            target: `${SITE_CONFIG.url}/blog?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-        },
     };
 
     const faqSchema =
@@ -202,6 +202,7 @@ export default function SchemaMarkup({
                 publisher: {
                     "@type": "Organization",
                     name: SITE_CONFIG.name,
+                    url: SITE_CONFIG.url,
                     logo: {
                         "@type": "ImageObject",
                         url: `${SITE_CONFIG.url}/images/logo.png`,
@@ -214,14 +215,18 @@ export default function SchemaMarkup({
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(baseSchema) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-            />
+            {showBase && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(baseSchema) }}
+                />
+            )}
+            {global && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+                />
+            )}
             {faqSchema && (
                 <script
                     type="application/ld+json"

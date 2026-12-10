@@ -101,7 +101,7 @@ Prosedür öncesinde korkutucu olmayan bir dil kullanın. Hemşire EMLA kremi ö
         date: "2026-04-28",
         readTime: "16 dk",
         coverImage: "/images/evde-ultrasyon.png",
-        meta_title: "Evde MR ve Ultrason Yapılabilir mi? 2026 Rehberi | City in Health",
+        meta_title: "Evde MR ve Ultrason Yapılabilir mi? 2026 Rehberi",
         meta_description: "Evde ultrason, MR yaptırmak mümkün mü? Taşınabilir ultrason neyi gösterir, MR neden eve taşınamaz? 2026 Türkiye gerçekleri ve senaryolar.",
         tags: ["evde ultrason", "evde MR", "mobil görüntüleme", "taşınabilir ultrason", "evde sağlık"],
         content: `## Evde Manyetik Rezonans (MR) ve Ultrason Yaptırabilir miyim? 2026 Rehberi

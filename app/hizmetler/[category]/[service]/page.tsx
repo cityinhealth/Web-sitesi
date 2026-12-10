@@ -1,9 +1,10 @@
 import { Metadata } from "next";
+import { getPostsForService } from "@/lib/related";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SERVICE_CATEGORIES, SITE_CONFIG, ISTANBUL_DISTRICTS } from "@/lib/data/seed-data";
-import { ALL_BLOG_POSTS } from "@/lib/data/all-blog-posts";
 import LeadForm from "@/components/ui/LeadForm";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
@@ -24,12 +25,13 @@ export function generateMetadata({ params }: { params: Promise<{ category: strin
         if (!svc) return { title: "Hizmet Bulunamadı" };
         const title = svc.meta_title || `${svc.title} | İstanbul Evde Sağlık | City in Health`;
         const description = svc.meta_description || `${svc.title} hizmeti İstanbul'un 39 ilçesinde 7/24. ${svc.short_description} Profesyonel ekibimizle evinizde güvenli sağlık hizmeti. Hemen arayın!`;
-        return {
+        return pageMeta({
             title,
             description,
-            alternates: { canonical: `/hizmetler/${category}/${service}` },
-            openGraph: { title, description, url: `/hizmetler/${category}/${service}` },
-        };
+            path: `/hizmetler/${category}/${service}`,
+            image: (svc as { cover_image?: string }).cover_image || cat?.cover_image,
+            imageAlt: svc.title,
+        });
     });
 }
 
@@ -56,16 +58,7 @@ export default async function ServicePage({ params }: { params: Promise<{ catego
     const categoryServices = cat.services;
 
     // Find related blog posts based on category name keywords
-    const categoryKeywords = cat.name.toLowerCase().split(/\s+/).filter(w => w.length > 3);
-    const serviceKeywords = svc.title.toLowerCase().split(/\s+/).filter(w => w.length > 3);
-    const allKeywords = [...new Set([...categoryKeywords, ...serviceKeywords])];
-    const relatedPosts = ALL_BLOG_POSTS
-        .filter(post => {
-            const titleLower = post.title.toLowerCase();
-            const excerptLower = post.excerpt.toLowerCase();
-            return allKeywords.some(kw => titleLower.includes(kw) || excerptLower.includes(kw));
-        })
-        .slice(0, 3);
+    const relatedPosts = getPostsForService(svc, cat, 3);
 
     // Pick 8 random districts for cross-linking
     const popularDistricts = ISTANBUL_DISTRICTS

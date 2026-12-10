@@ -1,9 +1,11 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SERVICE_CATEGORIES, ISTANBUL_DISTRICTS, SITE_CONFIG } from "@/lib/data/seed-data";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import { CATEGORY_CONTENT, CATEGORY_STEPS } from "@/lib/data/category-content";
 
 export function generateStaticParams() {
     return SERVICE_CATEGORIES.map((cat) => ({
@@ -19,16 +21,13 @@ export function generateMetadata({
     return params.then(({ category }) => {
         const cat = SERVICE_CATEGORIES.find((c) => c.slug === category);
         if (!cat) return { title: "Hizmet Bulunamadı" };
-        return {
-            title: cat.meta_title || `${cat.name} | İstanbul Evde Sağlık | City in Health`,
+        return pageMeta({
+            title: cat.meta_title || `${cat.name} | City in Health`,
             description: cat.meta_description || cat.description,
-            alternates: { canonical: `/hizmetler/${cat.slug}` },
-            openGraph: {
-                title: cat.meta_title || cat.name,
-                description: cat.description || undefined,
-                url: `/hizmetler/${cat.slug}`,
-            },
-        };
+            path: `/hizmetler/${cat.slug}`,
+            image: cat.cover_image,
+            imageAlt: cat.name,
+        });
     });
 }
 
@@ -113,6 +112,7 @@ export default async function CategoryPage({
     if (!cat) notFound();
 
     const isSerum = cat.slug === "evde-serum-tedavi";
+    const extra = CATEGORY_CONTENT[cat.slug];
     const coverImage = cat.cover_image || "/images/evde_serum.png";
     const allServices = cat.services as { title: string; slug: string; short_description: string; cover_image?: string }[];
 
@@ -123,7 +123,7 @@ export default async function CategoryPage({
                 pageName={cat.name}
                 pageDescription={cat.description || undefined}
                 pageUrl={`https://www.cityinhealth.com/hizmetler/${cat.slug}`}
-                faqItems={isSerum ? SERUM_FAQS : undefined}
+                faqItems={isSerum ? SERUM_FAQS : extra?.faqs}
                 breadcrumbs={[
                     { name: "Ana Sayfa", url: "/" },
                     { name: "Hizmetlerimiz", url: "/#hizmetler" },
@@ -276,12 +276,29 @@ export default async function CategoryPage({
                         <h2 className="text-2xl font-bold text-secondary mb-6">İstanbul {cat.name} Çözümleri</h2>
                         <div className="prose prose-blue max-w-none text-muted">
                             <p>
-                                City in Health olarak, İstanbul'un 39 ilçesinde 7/24 kesintisiz <strong>{cat.name.toLowerCase()}</strong> sunuyoruz. 
+                                City in Health olarak, İstanbul&apos;un 39 ilçesinde 7/24 kesintisiz <strong>{cat.name.toLowerCase()}</strong> sunuyoruz. 
                                 Uzman ve sertifikalı sağlık kadromuz, evinize kadar gelerek hastane konforunu ve güvenliğini yaşam alanınıza taşır.
                             </p>
                             <p className="mt-4">
                                 {cat.description}
                             </p>
+                            {extra && (
+                                <>
+                                    <p className="mt-4">{extra.intro}</p>
+                                    <h3 className="text-xl font-bold text-secondary mt-8 mb-4">Kimler İçin Uygundur?</h3>
+                                    <ul className="list-disc pl-6 space-y-1">
+                                        {extra.forWho.map((w) => (
+                                            <li key={w}>{w}</li>
+                                        ))}
+                                    </ul>
+                                    <h3 className="text-xl font-bold text-secondary mt-8 mb-4">Hizmet Süreci Nasıl İşler?</h3>
+                                    <ol className="list-decimal pl-6 space-y-1">
+                                        {CATEGORY_STEPS.map((st) => (
+                                            <li key={st.title}><strong>{st.title}:</strong> {st.text}</li>
+                                        ))}
+                                    </ol>
+                                </>
+                            )}
                             <h3 className="text-xl font-bold text-secondary mt-8 mb-4">Neden Bizi Tercih Etmelisiniz?</h3>
                             <ul>
                                 <li><strong>Hızlı ve Güvenilir:</strong> Çağrınızdan itibaren en kısa sürede adresinize ulaşıyoruz.</li>
@@ -290,6 +307,24 @@ export default async function CategoryPage({
                                 <li><strong>7/24 Ulaşılabilirlik:</strong> Hafta sonları ve resmi tatiller dahil kesintisiz hizmet.</li>
                             </ul>
                         </div>
+                        {extra && (
+                            <div className="mt-12">
+                                <h2 className="text-2xl font-bold text-secondary mb-6">{cat.name} Hakkında Sıkça Sorulan Sorular</h2>
+                                <div className="space-y-4">
+                                    {extra.faqs.map((faq, i) => (
+                                        <details key={i} className="group bg-white rounded-xl border border-border p-5 card-shadow">
+                                            <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-secondary">
+                                                <span>{faq.question}</span>
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-muted flex-shrink-0 group-open:rotate-180 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                                                </svg>
+                                            </summary>
+                                            <p className="mt-3 text-sm text-muted leading-relaxed">{faq.answer}</p>
+                                        </details>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
                 </section>
             )}

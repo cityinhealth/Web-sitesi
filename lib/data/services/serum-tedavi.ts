@@ -87,7 +87,7 @@ export const SERUM_TEDAVI_CATEGORY = {
     slug: "evde-serum-tedavi",
     description: "Evinizin konforunda profesyonel evde serum takma ve IV tedavi uygulamaları. Uzman hemşirelerimizle İstanbul'un 39 ilçesinde 7/24 kesintisiz hizmet.",
     meta_title: "Evde Serum Takma Hizmeti İstanbul | 7/24 Eve Hemşire | City in Health",
-    meta_description: "İstanbul'da 7/24 evde serum takma hizmeti. Atom serum, sarı serum, ağrı kesici, vitamin ve demir serumları. Lisanslı hemşirelerimiz 30-60 dakikada kapınızda. Hemen arayın!",
+    meta_description: "İstanbul'da 7/24 evde serum takma hizmeti. Atom, sarı, ağrı kesici, vitamin ve demir serumları; lisanslı hemşirelerimiz 30-60 dakikada kapınızda.",
     icon: "💉",
     cover_image: "/images/evde-serum.png",
     services: [...BASE_SERVICES, ...SERUM_SERVICES_PART2, ...B_VITAMINS_WITH_PHOTOS, ...MINERAL_SERVICES, ...B_VITAMINS_OTHER],

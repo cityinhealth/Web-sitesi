@@ -9,8 +9,8 @@ export const BLOG_POSTS_PART10: BlogPostData[] = [
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/evde-atom-serum.png",
-        meta_title: "İstanbul'da Evde Vitamin Serum Tedavisi (Atom Serumu): Bağışıklığınızı Güçlendirin, Enerjinizi Yenileyin | City in Health",
-        meta_description: "Sabah kalktığınızda yorgun hissediyorsunuz, gün içinde konsantrasyonunuz dağılıyor. Atom serumu ile enerjinizi yenileyin. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
+        meta_title: "Vitamin Serumu (Atom Serumu) Faydaları | Evde Serum Rehberi",
+        meta_description: "Yorgunluk ve konsantrasyon kaybına karşı atom (vitamin) serumunun faydaları. İstanbul'da evde vitamin serumu, 39 ilçede 7/24 hemşire desteğiyle.",
         tags: ["evde serum","vitamin serum tedavisi","atom serumu","bağışıklık güçlendirme"],
         content: `## İstanbul'da Evde Vitamin Serum Tedavisi (Atom Serumu): Bağışıklığınızı Güçlendirin, Enerjinizi Yenileyin
 
@@ -98,8 +98,8 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/evde-glutasyon-serum.png",
-        meta_title: "İstanbul'da Evde Serum Hizmeti: Glutatyon Serum Tedavisi Faydaları ve Detaylı Rehberi | City in Health",
-        meta_description: "Vücudun ana antioksidan deposunu doldurmanın en etkili yolu. Glutatyon serum tedavisi ile hücresel arınmayı keşfedin. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
+        meta_title: "Glutatyon Serumu Faydaları ve Uygulama Rehberi",
+        meta_description: "Vücudun ana antioksidanı glutatyonun serum tedavisiyle faydaları ve uygulama süreci. İstanbul'da evde glutatyon serumu, 39 ilçede 7/24.",
         tags: ["evde serum","glutatyon serum tedavisi","detoks","anti-aging"],
         content: `## İstanbul'da Evde Serum Hizmeti: Glutatyon Serum Tedavisi Faydaları ve Detaylı Rehberi
 
@@ -169,7 +169,7 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/evde-ozon.png",
-        meta_title: "İstanbul'da Evde Ozon Tedavisi (Major Otohemoterapi): Kanınızı Oksijenleyin | City in Health",
+        meta_title: "Ozon Tedavisi (Major Otohemoterapi) Faydaları ve Rehberi",
         meta_description: "Kronik yorgunluk ve fibromiyaljiye karşı kanınızı medikal ozon ile zenginleştirin. Evde ozon tedavisi detayları. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
         tags: ["evde serum","ozon tedavisi","major otohemoterapi","bağışıklık"],
         content: `## İstanbul'da Evde Ozon Tedavisi (Major Otohemoterapi): Kanınızı Oksijenleyin, Bağışıklığınızı Zirveye Taşıyın
@@ -249,7 +249,7 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/Alfa-lipoik-serum.png",
-        meta_title: "İstanbul'da Evde Alfa Lipoik Asit (ALA) Serum Tedavisi | City in Health",
+        meta_title: "Alfa Lipoik Asit (ALA) Serumu Faydaları | City in Health",
         meta_description: "Diyabetik nöropati ve insülin direncine karşı güçlü antioksidan ALA serum tedavisi ile hücresel koruma sağlayın. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
         tags: ["evde serum","alfa lipoik asit","ala serum","diyabetik nöropati"],
         content: `## İstanbul'da Evde Alfa Lipoik Asit (ALA) Serum Tedavisi: Diyabetik Nöropati ve Güçlü Antioksidan Koruması
@@ -320,8 +320,8 @@ Alfa lipoik asit; bilimsel kanıtlarla desteklenmiş, özellikle diyabetik sinir
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/evde-c-vitamini-yüksek-doz.png",
-        meta_title: "İstanbul'da Evde Yüksek Doz C Vitamini Serum Tedavisi (Pascorbin) | City in Health",
-        meta_description: "Ağızdan alınan C vitamininden 70 kat daha etkili IV infüzyon. Yüksek doz C vitamini ile bağışıklık kalkanınızı maksimuma taşıyın. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
+        meta_title: "Yüksek Doz C Vitamini Serumu (Pascorbin) Faydaları",
+        meta_description: "Yüksek doz C vitamini (Pascorbin) IV infüzyonunun faydaları ve uygulama süreci. İstanbul'da evde C vitamini serumu, 39 ilçede 7/24.",
         tags: ["evde serum","yüksek doz c vitamini","pascorbin","bağışıklık"],
         content: `## İstanbul'da Evde Yüksek Doz C Vitamini Serum Tedavisi (Pascorbin): Bağışıklık Kalkanınızı Maksimuma Taşıyın
 
@@ -398,7 +398,7 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/evde-multivitamin.png",
-        meta_title: "İstanbul'da Evde Multivitamin Serum Tedavisi (Todavit): Hızlı Toparlanma | City in Health",
+        meta_title: "Multivitamin Serumu (Todavit) Faydaları | City in Health",
         meta_description: "Ameliyat sonrası veya hastalık döneminden sonra hızlı toparlanma için Todavit multivitamin serum tedavisi. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
         tags: ["evde serum","multivitamin serum","todavit","hızlı toparlanma"],
         content: `## İstanbul'da Evde Multivitamin Serum Tedavisi (Todavit): Hızlı Toparlanma, Eksiksiz Beslenme
@@ -469,7 +469,7 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/demir-eksikliği.png",
-        meta_title: "İstanbul'da Evde Demir Eksikliği Serum Tedavisi: Tek Seansta Anemiyi Yenin | City in Health",
+        meta_title: "Demir Eksikliğinde Serum Tedavisi: Faydalar ve Süreç",
         meta_description: "Sürekli yorgunluk ve saç dökülmesine karşı tek seansta IV demir infüzyonu ile enerjinizi geri kazanın. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
         tags: ["evde serum","demir eksikliği","anemi tedavisi","iv demir"],
         content: `## İstanbul'da Evde Demir Eksikliği Serum Tedavisi: Tek Seansta Anemiyi Yenin, Enerjinizi Geri Kazanın
@@ -544,7 +544,7 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/antibiyotikserum.png",
-        meta_title: "İstanbul'da Evde Antibiyotik Serum Tedavisi: Hastaneye Yatmadan Güçlü Tedavi | City in Health",
+        meta_title: "Antibiyotik Serum Tedavisi Faydaları | City in Health",
         meta_description: "Ciddi enfeksiyonlarda hastaneye yatmaya gerek kalmadan, ev ortamında profesyonel IV antibiyotik uygulaması. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
         tags: ["evde serum","antibiyotik serum","iv antibiyotik","enfeksiyon tedavisi"],
         content: `## İstanbul'da Evde Antibiyotik Serum Tedavisi: Hastaneye Yatmadan, Evinizde Güçlü Enfeksiyon Tedavisi
@@ -619,7 +619,7 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/myers-kokteyli.png",
-        meta_title: "İstanbul'da Evde Myers Kokteyli (Enerji Serumu): Migren ve Stres İçin Klasik Güç | City in Health",
+        meta_title: "Myers Kokteyli (Enerji Serumu) Faydaları | City in Health",
         meta_description: "Migren atakları, fibromiyalji ve stres için B vitamini, C vitamini ve magnezyum içeren klasik Myers Kokteyli. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
         tags: ["evde serum","myers kokteyli","enerji serumu","migren"],
         content: `## İstanbul'da Evde Myers Kokteyli (Enerji Serumu): Migren, Fibromiyalji ve Stres İçin Klasik Güç Formülü
@@ -699,7 +699,7 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         date: "2026-06-30",
         readTime: "10 dk",
         coverImage: "/images/nad+serum.png",
-        meta_title: "İstanbul'da Evde NAD+ Serum Tedavisi: Hücresel Enerjiyi Ateşleyin | City in Health",
+        meta_title: "NAD+ Serum Tedavisi Faydaları | City in Health",
         meta_description: "Hücresel enerji üretimini artıran, DNA onarımını sağlayan ve zihinsel sisi kaldıran premium anti-aging tedavisi. İstanbul evde serum hizmeti, 39 ilçede 7/24.",
         tags: ["evde serum","nad+ serum","anti-aging","hücresel enerji"],
         content: `## İstanbul'da Evde NAD+ Serum Tedavisi: Hücresel Enerjiyi Ateşleyin, Yaşlanmayı Yavaşlatın, Zihinsel Sisi Kaldırın

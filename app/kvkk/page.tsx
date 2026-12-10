@@ -1,16 +1,19 @@
 import { Metadata } from "next";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/data/seed-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
     title: "KVKK Aydınlatma Metni | City in Health",
-    description: "City in Health Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni. Kişisel verilerinizin nasıl işlendiğini öğrenin.",
-    alternates: { canonical: "/kvkk" },
-};
+    description: "City in Health KVKK aydınlatma metni: Kişisel Verilerin Korunması Kanunu kapsamında kişisel verilerinizin nasıl işlendiğini ve haklarınızı öğrenin.",
+    path: "/kvkk",
+});
 
 export default function KVKKPage() {
     return (
         <>
+            <SchemaMarkup breadcrumbs={[{ name: "Ana Sayfa", url: "/" }, { name: "KVKK Aydınlatma Metni", url: "/kvkk" }]} />
             {/* Breadcrumb */}
             <div className="bg-background-alt border-b border-border">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
@@ -100,6 +103,14 @@ export default function KVKKPage() {
                             <li><strong>E-posta:</strong> {SITE_CONFIG.email}</li>
                             <li><strong>Telefon:</strong> {SITE_CONFIG.phone}</li>
                             <li><strong>Adres:</strong> {SITE_CONFIG.address}</li>
+                        </ul>
+
+                        <h2>İlgili Metinler</h2>
+                        <p>Kişisel verilerinizin korunması ve sitemizin kullanımına ilişkin diğer metinlerimizi de inceleyebilirsiniz:</p>
+                        <ul>
+                            <li><Link href="/gizlilik-politikasi">Gizlilik Politikası</Link></li>
+                            <li><Link href="/kullanim-kosullari">Kullanım Koşulları</Link></li>
+                            <li><Link href="/iletisim">İletişim ve randevu bilgileri</Link></li>
                         </ul>
                     </div>
                 </div>

@@ -229,7 +229,7 @@ Sonda bakımı; doğru yapıldığında hastanın yaşam kalitesini koruyan, yan
         date: "2026-10-05",
         readTime: "4 dk",
         coverImage: "/images/tansiyon-seker.png",
-        meta_title: "Evde Tansiyon ve Şeker Ölçümü İstanbul | City in Health",
+        meta_title: "Evde Tansiyon ve Şeker Ölçümü Nasıl Yapılır? Rehber",
         meta_description: "İstanbul'da evde tansiyon ve şeker ölçümü hizmeti. Kronik hastalık takibi, vital bulgu izlemi evde hemşire güvencesiyle. 7/24.",
         tags: ["evde tansiyon ölçümü", "evde şeker ölçümü", "kronik hastalık takibi", "evde hemşire", "diyabet takibi", "hipertansiyon"],
         content: `Sabah erken kalkıp aç karnına hastaneye gidiniz, kalabalık poliklinik sırasında saatlerce bekliyorsunuz, sıranız geldiğinde doktorunuzla geçirdiğiniz süre beş dakikadan az. Üstelik beyaz önlük hipertansiyonu devreye giriyor; hastanede her ölçüm normalden yüksek çıkıyor. Bu döngüyü artık sürdürmek zorunda değilsiniz.
@@ -521,7 +521,7 @@ Balonlu PEG bakımı ve değişimi; artık hastane yolculuklarını gerektirmiyo
         date: "2026-10-05",
         readTime: "4 dk",
         coverImage: "/images/diyetisyen.png",
-        meta_title: "Evde Diyetisyen Hizmeti İstanbul | City in Health",
+        meta_title: "Evde Diyetisyen Desteği Nasıl İşler? Rehber",
         meta_description: "İstanbul'da evde diyetisyen hizmeti. Kişiselleştirilmiş beslenme planı, diyabet diyeti, obezite yönetimi evinizde. 7/24.",
         tags: ["evde diyetisyen", "beslenme planı", "diyabet diyeti", "obezite yönetimi", "evde sağlık", "evde doktor"],
         content: `Sağlıklı beslenmek istiyorsunuz ama hangi diyeti uygulayacağınızı bilmiyorsunuz. Diyabet, böbrek hastalığı veya obezite nedeniyle özel bir beslenme programına ihtiyaç duyuyorsunuz ancak klinik randevuları takip etmek zorlaşıyor. Ya da ameliyat sonrası dönüyorsunuz ve beslenme protokolünü kimden öğreneceğinizi bilmiyorsunuz.

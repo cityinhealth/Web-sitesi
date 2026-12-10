@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "İstanbul'da 7/24 evde serum takma ve hemşirelik hizmeti. Atom serum, sarı serum, vitamin ve ağrı kesici serumlar kapınızda.",
     images: [
       {
-        url: "/images/logo.png",
+        url: "/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "City in Health - İstanbul Evde Serum ve Sağlık Hizmetleri",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     title: "City in Health | Evde Serum ve Sağlık Hizmetleri İstanbul",
     description:
       "İstanbul'da 7/24 evde serum, hemşirelik, doktor ve fizyoterapi hizmeti. City in Health ile sağlık kapınızda.",
-    images: ["/images/logo.png"],
+    images: ["/og-default.jpg"],
   },
   robots: {
     index: true,
@@ -91,7 +91,7 @@ export default function RootLayout({
   return (
     <html lang="tr" className={inter.variable}>
       <head>
-        <SchemaMarkup type="MedicalOrganization" />
+        <SchemaMarkup type="MedicalOrganization" global />
       </head>
       <body className="font-sans antialiased min-h-screen flex flex-col pb-16 sm:pb-14">
         <Header navCategories={getNavCategories()} />
