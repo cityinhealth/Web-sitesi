@@ -22,7 +22,7 @@ export function generateMetadata({ params }: { params: Promise<{ category: strin
         const cat = SERVICE_CATEGORIES.find((c) => c.slug === category);
         const svc = cat?.services.find((s) => s.slug === service);
         if (!svc) return { title: "Hizmet Bulunamadı" };
-        const title = svc.meta_title || `${svc.title} | İstanbul Evde Sağlık`;
+        const title = svc.meta_title || `${svc.title} | İstanbul Evde Sağlık | City in Health`;
         const description = svc.meta_description || `${svc.title} hizmeti İstanbul'un 39 ilçesinde 7/24. ${svc.short_description} Profesyonel ekibimizle evinizde güvenli sağlık hizmeti. Hemen arayın!`;
         return {
             title,
@@ -42,13 +42,16 @@ export default async function ServicePage({ params }: { params: Promise<{ catego
     const coverImage = (svc as { cover_image?: string }).cover_image || cat.cover_image || "/images/evde_serum.png";
     const contentHtml = (svc as { content_html?: string }).content_html || "";
 
-    const faqs = [
+    const customFaqs = (svc as { faqs?: { question: string; answer: string }[] }).faqs || [];
+    const hasCustomPriceFaq = customFaqs.some((f) => f.question.toLowerCase().includes("fiyat"));
+    const defaultFaqs = [
         { question: `${svc.title} hizmeti nasıl çalışır?`, answer: `Randevu aldıktan sonra uzman ekibimiz belirlenen saatte evinize gelir ve ${svc.title.toLowerCase()} hizmetini gerçekleştirir. Tüm işlemler CE sertifikalı tek kullanımlık steril malzemelerle, hijyenik koşullarda yapılır. Hizmet öncesi detaylı bilgilendirme yapılır.` },
         { question: `${svc.title} fiyatları nedir?`, answer: `Fiyatlarımız hizmetin kapsamına, seans sayısına ve lokasyona göre değişmektedir. Güncel fiyat bilgisi ve ücretsiz danışmanlık için ${SITE_CONFIG.phone} numaralı telefondan veya WhatsApp üzerinden bize ulaşabilirsiniz.` },
         { question: `${svc.title} hangi ilçelerde sunuluyor?`, answer: `İstanbul'un 39 ilçesinin tamamında 7/24 ${svc.title.toLowerCase()} hizmeti veriyoruz. Avrupa ve Anadolu yakasındaki tüm lokasyonlara ulaşıyoruz.` },
         { question: `Ekibinizin nitelikleri nelerdir?`, answer: `Tüm personelimiz lisanslı, sertifikalı ve en az 5 yıl deneyimli sağlık profesyonelleridir. Düzenli eğitim programları ile bilgi ve becerilerini güncel tutarlar. Hasta güvenliği ve memnuniyeti en önemli önceliğimizdir.` },
         { question: `${svc.title} için randevu nasıl alırım?`, answer: `${SITE_CONFIG.phone} numaralı telefondan arayarak veya WhatsApp üzerinden mesaj göndererek randevu alabilirsiniz. Ayrıca web sitemizdeki iletişim formunu doldurarak da talepte bulunabilirsiniz. Sağlık danışmanlarımız en kısa sürede sizinle iletişime geçecektir.` },
     ];
+    const faqs = [...customFaqs, ...defaultFaqs.filter((f) => !(hasCustomPriceFaq && f.question.includes("fiyat")))];
 
     const categoryServices = cat.services;
 

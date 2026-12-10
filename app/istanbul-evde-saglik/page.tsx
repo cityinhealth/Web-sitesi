@@ -5,7 +5,7 @@ import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import { SITE_CONFIG } from "@/lib/data/seed-data";
 
 export const metadata: Metadata = {
-  title: "İstanbul Evde Sağlık Hizmeti Bölgelerimiz | 39 İlçede 7/24 Hizmet",
+  title: "İstanbul Evde Sağlık Hizmeti Bölgelerimiz | 39 İlçede 7/24 | City in Health",
   description: "City in Health olarak İstanbul'un 39 ilçesinde evde sağlık hizmeti veriyoruz. Evde serum, hemşirelik, fizyoterapi, yaşlı bakımı, doktor hizmeti. Avrupa ve Anadolu yakasında 7/24 profesyonel ekip.",
   alternates: { canonical: "/istanbul-evde-saglik" },
 };

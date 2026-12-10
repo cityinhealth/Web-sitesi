@@ -14,9 +14,9 @@ export const BLOG_POSTS_PART10: BlogPostData[] = [
         tags: ["evde serum","vitamin serum tedavisi","atom serumu","bağışıklık güçlendirme"],
         content: `## İstanbul'da Evde Vitamin Serum Tedavisi (Atom Serumu): Bağışıklığınızı Güçlendirin, Enerjinizi Yenileyin
 
-Sabah kalktığınızda yorgun hissediyorsunuz. Gün içinde konsantrasyonunuz dağılıyor, mevsim geçişlerinde ilk hasta olan siz oluyorsunuz. Vitamin tableti alıyorsunuz ama bir türlü o beklediğiniz enerjiyi ve canlılığı yakalayamıyorsunuz. Bu döngünün bir çıkış yolu var: **Evde vitamin serum tedavisi.**
+Sabah kalktığınızda yorgun hissediyorsunuz. Gün içinde konsantrasyonunuz dağılıyor, mevsim geçişlerinde ilk hasta olan siz oluyorsunuz. Vitamin tableti alıyorsunuz ama bir türlü o beklediğiniz enerjiyi ve canlılığı yakalayamıyorsunuz. Bu döngünün bir çıkış yolu var: **[Evde vitamin serum tedavisi](/hizmetler/evde-serum-tedavi/vitamin-serum-tedavisi).**
 
-City In Health olarak İstanbul'un 39 ilçesinde sunduğumuz **evde serum tedavisi** hizmetiyle; sertifikalı hemşirelerimiz, ihtiyacınız olan vitamin kokteyini doğrudan damarınıza ulaştırıyor. Hastane koridorlarında beklemeye, randevu kuyruklarına gerek yok. Kendi evinizin konforunda, 7 gün 24 saat profesyonel sağlık hizmeti kapınızda.
+City In Health olarak İstanbul'un 39 ilçesinde sunduğumuz **[evde serum](/hizmetler/evde-serum-tedavi) tedavisi** hizmetiyle; sertifikalı hemşirelerimiz, ihtiyacınız olan vitamin kokteyini doğrudan damarınıza ulaştırıyor. Hastane koridorlarında beklemeye, randevu kuyruklarına gerek yok. Kendi evinizin konforunda, 7 gün 24 saat profesyonel sağlık hizmeti kapınızda.
 
 ---
 
@@ -474,9 +474,9 @@ _İstanbul'un 39 ilçesinde, 7 gün 24 saat, evinizin konforunda profesyonel evd
         tags: ["evde serum","demir eksikliği","anemi tedavisi","iv demir"],
         content: `## İstanbul'da Evde Demir Eksikliği Serum Tedavisi: Tek Seansta Anemiyi Yenin, Enerjinizi Geri Kazanın
 
-Sürekli yorgun, soluk ve nefes nefese hissediyor musunuz? Saçlarınız dökülüyor, konsantrasyonunuz dağılıyor ama kan testinizde "demir eksikliği" yazıyor mu? Aylarca demir hapı içtiniz, mideni bozdu ama değerlerin bir türlü yükselmedi mi? **Evde IV demir serum tedavisi**; tüm bu sorunları tek seansta ya da kısa bir protokolle köklü biçimde çözüme kavuşturan en hızlı ve etkili yöntemdir.
+Sürekli yorgun, soluk ve nefes nefese hissediyor musunuz? Saçlarınız dökülüyor, konsantrasyonunuz dağılıyor ama kan testinizde "demir eksikliği" yazıyor mu? Aylarca demir hapı içtiniz, mideni bozdu ama değerlerin bir türlü yükselmedi mi? **[Evde IV demir serum tedavisi](/hizmetler/evde-serum-tedavi/demir-eksikligi-serum-tedavisi)**; tüm bu sorunları tek seansta ya da kısa bir protokolle köklü biçimde çözüme kavuşturan en hızlı ve etkili yöntemdir.
 
-City In Health olarak İstanbul'da sunduğumuz **evde serum tedavisi** hizmetiyle; demir infüzyonunu evinizin konforunda, sertifikalı ekibimiz eşliğinde güvenle uyguluyoruz.
+City In Health olarak İstanbul'da sunduğumuz **[evde serum](/hizmetler/evde-serum-tedavi) tedavisi** hizmetiyle; demir infüzyonunu evinizin konforunda, sertifikalı ekibimiz eşliğinde güvenle uyguluyoruz.
 
 ---
 

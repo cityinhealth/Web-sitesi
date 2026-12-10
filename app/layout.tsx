@@ -17,7 +17,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: {
     default: "Evde Serum Takma ve Evde Sağlık Hizmetleri İstanbul | 7/24 City in Health",
-    template: "%s | City in Health",
+    template: "%s",
   },
   description:
     "İstanbul'da 7/24 evde serum takma ve evde sağlık hizmetleri. Atom serum, sarı serum, vitamin, glutatyon ve ağrı kesici serumlar. Lisanslı hemşirelerimiz 39 ilçede 30-60 dakikada kapınızda!",

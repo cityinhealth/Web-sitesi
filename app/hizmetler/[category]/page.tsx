@@ -20,7 +20,7 @@ export function generateMetadata({
         const cat = SERVICE_CATEGORIES.find((c) => c.slug === category);
         if (!cat) return { title: "Hizmet Bulunamadı" };
         return {
-            title: cat.meta_title || `${cat.name} | İstanbul Evde Sağlık`,
+            title: cat.meta_title || `${cat.name} | İstanbul Evde Sağlık | City in Health`,
             description: cat.meta_description || cat.description,
             alternates: { canonical: `/hizmetler/${cat.slug}` },
             openGraph: {
@@ -211,7 +211,7 @@ export default async function CategoryPage({
                                 <li><strong>Detoks ve Anti-Aging İhtiyaçları:</strong> Karaciğer arındırması ve hücresel gençleşme sağlayan Glutatyon, Ozon ve Alfa Lipoik Asit kürleri.</li>
                             </ul>
 
-                            <h3 className="text-xl font-bold text-secondary mt-6 mb-2">3 Adımda Evde Serum Süreci</h3>
+                            <h3 className="text-xl font-bold text-secondary mt-6 mb-2">Evde Serum Takma Nasıl Yapılır? 3 Adımda Süreç</h3>
                             <ol>
                                 <li><strong>Çağrı ve Triyaj:</strong> Telefon veya WhatsApp ile şikayetinizi belirtirsiniz; sağlık danışmanlarımız size en uygun serum planını oluşturur.</li>
                                 <li><strong>Hızlı Hemşire Ulaşımı:</strong> İstanbul genelindeki mobil hemşire ağımız sayesinde 30-60 dakika içerisinde adresinize gelinir.</li>

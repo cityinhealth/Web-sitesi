@@ -14,7 +14,7 @@ export function generateMetadata({ params }: { params: Promise<{ ilce: string }>
     return params.then(({ ilce }) => {
         const district = ISTANBUL_DISTRICTS.find((d) => d.slug === ilce);
         if (!district) return { title: "İlçe Bulunamadı" };
-        const title = `${district.district_name} Evde Sağlık Hizmetleri | Evde Serum, Hemşire, Doktor`;
+        const title = `${district.district_name} Evde Serum Takma ve Evde Sağlık | City in Health`;
         const desc = district.slug === "adalar"
             ? `Adalar evde sağlık hizmeti ✓ Evde serum takma ✓ Evde hemşirelik ✓ Yaşlı bakımı ✓ Evde fizyoterapi ✓ Evde doktor. Vapur sefer saatleri arasında Adalar'da profesyonel ekibimizle yanınızdayız. Hemen arayın!`
             : `${district.district_name} evde sağlık hizmeti ✓ Evde serum takma ✓ Evde hemşirelik ✓ Yaşlı bakımı ✓ Evde fizyoterapi ✓ Evde doktor. 7/24 ${district.district_name}'de profesyonel sağlık ekibimizle yanınızdayız. Hemen arayın!`;
@@ -116,7 +116,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ ilce:
                             </svg>
                         </div>
                         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
-                            {dn} <span className="text-primary">Evde Sağlık</span>, Hemşirelik ve Serum Hizmetleri
+                            {dn} <span className="text-primary">Evde Serum</span>, Hemşirelik ve Evde Sağlık Hizmetleri
                         </h1>
                     </div>
                     <p className="text-lg text-white/70 max-w-3xl mt-4">
@@ -205,7 +205,9 @@ export default async function DistrictPage({ params }: { params: Promise<{ ilce:
 
                                 <h3>{dn}&apos;de Evde Serum Tedavisi ve IV Uygulamaları</h3>
                                 <p>
-                                    {dn} bölgesinde 7/24 kesintisiz evde serum hizmeti sunuyoruz. Başta demir eksikliği anemisi için 
+                                    {isAdalar ? `${dn} bölgesinde vapur saatleri arasında` : `${dn} bölgesinde 7/24 kesintisiz`}{" "}
+                                    <Link href="/hizmetler/evde-serum-tedavi" className="text-primary font-semibold hover:underline">{dn} evde serum takma</Link> hizmeti sunuyoruz.
+                                    Hemşirelerimiz doktor önerisi veya reçetenizdeki serumu, gerekli steril malzemelerle birlikte {dn}&apos;deki adresinize getirir ve uygulama boyunca yanınızda kalır. Başta demir eksikliği anemisi için
                                     <Link href="/hizmetler/evde-serum-tedavi/demir-eksikligi-serum-tedavisi" className="text-primary font-semibold hover:underline"> {dn} evde demir serumu</Link> olmak üzere; 
                                     <Link href="/hizmetler/evde-serum-tedavi/vitamin-serum-tedavisi" className="text-primary font-semibold hover:underline"> evde atom ve vitamin serumu</Link>, 
                                     <Link href="/hizmetler/evde-serum-tedavi/glutatyon-serum-tedavisi" className="text-primary font-semibold hover:underline"> glutatyon detoks serumu</Link>, 

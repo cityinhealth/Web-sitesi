@@ -28,7 +28,7 @@ export default function HomePage() {
                 İstanbul 7/24 <span className="text-primary">Evde Serum</span>, Hemşirelik ve Sağlık Hizmetleri
               </h1>
               <p className="text-base sm:text-lg text-muted leading-relaxed mb-8 max-w-xl">
-                Evde serum takma, atom serum, reçeteli ilaç infüzyonu, uzman hemşirelik ve doktor hizmetleri ile
+                <Link href="/hizmetler/evde-serum-tedavi" className="text-primary font-semibold hover:underline">Evde serum takma</Link>, atom serum, reçeteli ilaç infüzyonu, uzman hemşirelik ve doktor hizmetleri ile
                 İstanbul&apos;un 39 ilçesinde 30-60 dakikada kapınızdayız.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
