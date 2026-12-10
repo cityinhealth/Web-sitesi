@@ -1,20 +1,17 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/data/seed-data";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import { ALL_SERVICE_CATEGORIES } from "@/lib/data/services";
+import { CATEGORY_STEPS } from "@/lib/data/category-content";
 
-export const metadata: Metadata = {
-    title: "Hakkımızda | City in Health - İstanbul Evde Sağlık Hizmetleri",
-    description: "City in Health olarak İstanbul genelinde 15 yılı aşkın deneyimimizle evde sağlık hizmetleri sunuyoruz. Sertifikalı ekibimiz ve profesyonel yaklaşımımızla tanışın.",
-    alternates: { canonical: "/hakkimizda" },
-    openGraph: {
-        title: "Hakkımızda | City in Health - İstanbul Evde Sağlık Hizmetleri",
-        description: "City in Health olarak İstanbul genelinde 15 yılı aşkın deneyimimizle evde sağlık hizmetleri sunuyoruz. Sertifikalı ekibimiz ve profesyonel yaklaşımımızla tanışın.",
-        url: "https://www.cityinhealth.com/hakkimizda",
-        type: "website",
-    },
-};
+export const metadata: Metadata = pageMeta({
+    title: "Hakkımızda | City in Health İstanbul Evde Sağlık",
+    description: "City in Health, İstanbul genelinde 15 yılı aşkın deneyimle evde sağlık hizmeti sunar. Sertifikalı ekibimizi ve hasta odaklı yaklaşımımızı yakından tanıyın.",
+    path: "/hakkimizda", image: "/images/teyze.png",
+});
 
 export default function AboutPage() {
     return (
@@ -91,6 +88,41 @@ export default function AboutPage() {
                             </div>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            {/* Hizmet alanlari */}
+            <section className="py-16 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-2xl font-bold text-secondary mb-4 text-center">Hizmet Alanlarımız</h2>
+                    <p className="text-muted text-center max-w-3xl mx-auto mb-10 leading-relaxed">
+                        Evde serum ve IV tedavilerden evde doktor muayenesine, laboratuvar hizmetlerinden yaşlı bakımına kadar
+                        tüm hizmetlerimizi İstanbul&apos;un Avrupa ve Anadolu yakasındaki 39 ilçede, haftanın 7 günü 24 saat sunuyoruz.
+                    </p>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {ALL_SERVICE_CATEGORIES.map((cat) => (
+                            <Link key={cat.slug} href={`/hizmetler/${cat.slug}`} className="block bg-background rounded-xl p-6 border border-border hover:border-primary transition-colors">
+                                <h3 className="text-lg font-bold text-secondary mb-2">{cat.name}</h3>
+                                <p className="text-sm text-muted leading-relaxed">{cat.description}</p>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Nasil calisiyoruz */}
+            <section className="py-16 bg-background">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-2xl font-bold text-secondary mb-8 text-center">Nasıl Çalışıyoruz?</h2>
+                    <ol className="grid sm:grid-cols-2 gap-6">
+                        {CATEGORY_STEPS.map((st, i) => (
+                            <li key={st.title} className="bg-white rounded-xl p-6 border border-border card-shadow">
+                                <span className="text-sm font-bold text-primary">{i + 1}. Adım</span>
+                                <h3 className="text-lg font-bold text-secondary mt-1 mb-2">{st.title}</h3>
+                                <p className="text-sm text-muted leading-relaxed">{st.text}</p>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </section>
 

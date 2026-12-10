@@ -76,7 +76,7 @@ Evde doktor hizmeti; lisanslı ve deneyimli bir hekimin, hastanın kendi yaşam 
         date: "2026-03-07",
         readTime: "9 dk",
         coverImage: "/images/B12-vitamin.png",
-        meta_title: "B12 Vitamini Eksikliği ve Evde Serum Tedavisi | City in Health",
+        meta_title: "B12 Vitamini Eksikliği ve Evde Serum Tedavisi",
         meta_description: "B12 eksikliği belirtileri: yorgunluk, uyuşma, hafıza kaybı. Normal değerler tablosu. Evde B12 enjeksiyon ve serum tedavisi İstanbul 7/24.",
         tags: ["B12 vitamini", "B12 eksikliği", "vitamin serum", "anemi", "nöropati"],
         content: `## B12 Vitamini Eksikliği: Belirtileri, Tehlikeleri ve Evde Serum Tedavisi

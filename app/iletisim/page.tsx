@@ -1,20 +1,15 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/data/seed-data";
 import LeadForm from "@/components/ui/LeadForm";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
     title: "İletişim | City in Health - Bize Ulaşın",
-    description: "City in Health ile iletişime geçin. Telefon, WhatsApp veya form aracılığıyla 7/24 ulaşabilirsiniz. İstanbul genelinde evde sağlık hizmeti.",
-    alternates: { canonical: "/iletisim" },
-    openGraph: {
-        title: "İletişim | City in Health - Bize Ulaşın",
-        description: "City in Health ile iletişime geçin. Telefon, WhatsApp veya form aracılığıyla 7/24 ulaşabilirsiniz. İstanbul genelinde evde sağlık hizmeti.",
-        url: "https://www.cityinhealth.com/iletisim",
-        type: "website",
-    },
-};
+    description: "City in Health ile iletişime geçin. Telefon, WhatsApp veya form ile 7/24 ulaşabilirsiniz. İstanbul'un 39 ilçesinde evde serum ve evde sağlık hizmeti.",
+    path: "/iletisim",
+});
 
 export default function ContactPage() {
     return (

@@ -107,8 +107,8 @@ Sakin olun, birkaç dakika ara verin. Tanıdık müzik açın ya da dikkat dağ�
         date: "2026-04-05",
         readTime: "17 dk",
         coverImage: "/images/evde-check-up.png",
-        meta_title: "Long COVID IV Vitamin Terapisi | Post-COVID Yorgunluk | City in Health",
-        meta_description: "Long COVID yorgunluk ve beyin sisi için IV vitamin terapisi. Glutatyon, C vitamini, Myers kokteyli. Biyokimyasal gerekçeler ve güncel araştırmalar. İstanbul 7/24.",
+        meta_title: "Long COVID IV Vitamin Terapisi | Post-COVID Yorgunluk",
+        meta_description: "Long COVID yorgunluğu ve beyin sisi için IV vitamin terapisi: glutatyon, C vitamini ve Myers kokteyli. Biyokimyasal gerekçeler ve güncel araştırmalar.",
         tags: ["long covid", "post covid yorgunluk", "IV vitamin terapisi", "beyin sisi", "evde serum"],
         content: `## Post-COVID Yorgunluk Sendromu (Long COVID) İçin IV Vitamin Terapisi
 

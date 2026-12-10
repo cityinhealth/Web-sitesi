@@ -1,20 +1,15 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ALL_BLOG_POSTS } from "@/lib/data/all-blog-posts";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import BlogListClient from "@/components/blog/BlogListClient";
 
-export const metadata: Metadata = {
-    title: "Blog & Sağlık Rehberi | City in Health",
-    description: "Evde sağlık, bakım ve hemşirelik hakkında uzman bilgileri, rehberler ve güncel makaleler. City in Health blog.",
-    alternates: { canonical: "/blog" },
-    openGraph: {
-        title: "Blog & Sağlık Rehberi | City in Health",
-        description: "Evde sağlık, bakım ve hemşirelik hakkında uzman bilgileri, rehberler ve güncel makaleler. City in Health blog.",
-        url: "https://www.cityinhealth.com/blog",
-        type: "website",
-    },
-};
+export const metadata: Metadata = pageMeta({
+    title: "Blog ve Sağlık Rehberi | City in Health",
+    description: "Evde serum, evde sağlık, hemşirelik ve bakım hakkında uzman rehberler ve güncel makaleler. City in Health blogunda sağlığınız için bilmeniz gerekenler.",
+    path: "/blog",
+});
 
 export default function BlogPage() {
     return (

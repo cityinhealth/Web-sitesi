@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { getRelatedPosts } from "@/lib/related";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -15,12 +17,15 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
     return params.then(({ slug }) => {
         const post = getBlogPostBySlug(slug);
         if (!post) return { title: "Yazı Bulunamadı" };
-        return {
+        return pageMeta({
             title: post.meta_title || post.title,
-            description: post.meta_description,
-            alternates: { canonical: `/blog/${slug}` },
-            openGraph: { title: post.meta_title, description: post.meta_description, url: `/blog/${slug}`, type: "article", images: [{ url: post.coverImage, width: 1200, height: 630 }] },
-        };
+            description: post.meta_description || post.excerpt,
+            path: `/blog/${slug}`,
+            image: post.coverImage,
+            imageAlt: post.title,
+            type: "article",
+            publishedTime: post.date,
+        });
     });
 }
 
@@ -30,9 +35,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     if (!post) notFound();
 
     // Get related posts (same category first, then fill up to 3 with other popular posts)
-    const sameCategory = ALL_BLOG_POSTS.filter((p) => p.category === post.category && p.slug !== post.slug);
-    const otherPosts = ALL_BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category);
-    const related = [...sameCategory, ...otherPosts].slice(0, 3);
+    const related = getRelatedPosts(post.slug, 3);
     
     // Find matching service category for internal linking
     const matchedCategory = SERVICE_CATEGORIES.find(c => c.name === post.category || post.category.includes(c.name) || c.name.includes(post.category));

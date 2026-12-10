@@ -1,14 +1,15 @@
 import { ISTANBUL_MAP_DATA } from "@/lib/data/istanbul-map-data";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import { SITE_CONFIG } from "@/lib/data/seed-data";
 
-export const metadata: Metadata = {
-  title: "İstanbul Evde Sağlık Hizmeti Bölgelerimiz | 39 İlçede 7/24 | City in Health",
-  description: "City in Health olarak İstanbul'un 39 ilçesinde evde sağlık hizmeti veriyoruz. Evde serum, hemşirelik, fizyoterapi, yaşlı bakımı, doktor hizmeti. Avrupa ve Anadolu yakasında 7/24 profesyonel ekip.",
-  alternates: { canonical: "/istanbul-evde-saglik" },
-};
+export const metadata: Metadata = pageMeta({
+    title: "39 İlçede Evde Serum ve Evde Sağlık | City in Health",
+    description: "İstanbul'un 39 ilçesinde evde serum, hemşirelik, fizyoterapi, yaşlı bakımı ve evde doktor hizmeti. Avrupa ve Anadolu yakasında 7/24 profesyonel ekip.",
+    path: "/istanbul-evde-saglik",
+});
 
 const FAQ_ITEMS = [
   { question: "İstanbul'un hangi ilçelerinde hizmet veriyorsunuz?", answer: "İstanbul'un 39 ilçesinin tamamında 7/24 evde sağlık hizmeti sunuyoruz." },
@@ -27,7 +28,7 @@ export default function HizmetBolgeleriPage() {
 
   return (
     <>
-      <SchemaMarkup type="MedicalOrganization" pageName="İstanbul Evde Sağlık Hizmeti Bölgeleri" pageUrl="https://www.cityinhealth.com/istanbul-evde-saglik" faqItems={FAQ_ITEMS} />
+      <SchemaMarkup type="MedicalOrganization" pageName="İstanbul Evde Sağlık Hizmeti Bölgeleri" pageUrl="https://www.cityinhealth.com/istanbul-evde-saglik" faqItems={FAQ_ITEMS} breadcrumbs={[{ name: "Ana Sayfa", url: "/" }, { name: "Hizmet Bölgelerimiz", url: "/istanbul-evde-saglik" }]} />
 
       {/* Breadcrumb */}
       <div className="bg-background-alt border-b border-border">

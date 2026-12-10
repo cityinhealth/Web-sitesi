@@ -1,11 +1,20 @@
+import type { Metadata } from "next";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import LeadForm from "@/components/ui/LeadForm";
 import IstanbulMap from "@/components/ui/IstanbulMap";
-import { SERVICE_CATEGORIES, ISTANBUL_DISTRICTS, SITE_CONFIG } from "@/lib/data/seed-data";
+import { SITE_CONFIG } from "@/lib/data/seed-data";
 import { ALL_BLOG_POSTS } from "@/lib/data/all-blog-posts";
 import { ALL_SERVICE_CATEGORIES } from "@/lib/data/services";
 import { ISTANBUL_MAP_DATA } from "@/lib/data/istanbul-map-data";
+
+export const metadata: Metadata = pageMeta({
+  title: "Evde Serum Takma ve Evde Sağlık İstanbul | City in Health",
+  description: "İstanbul'da 7/24 evde serum takma ve evde sağlık hizmeti. Atom, vitamin, demir ve ağrı kesici serumlar; lisanslı hemşirelerimiz 39 ilçede kapınızda.",
+  path: "/",
+});
 
 const TEAM_IMAGE = "/images/teyze.png";
 const CARE_IMAGE = "/images/evdepansuman.png";
@@ -15,6 +24,7 @@ export default function HomePage() {
 
   return (
     <>
+      <SchemaMarkup breadcrumbs={[{ name: "Ana Sayfa", url: "/" }]} />
       {/* ===== HERO SECTION ===== */}
       <section className="relative bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 w-full">
