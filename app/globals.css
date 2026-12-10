@@ -2,9 +2,9 @@
 
 @theme inline {
   /* Brand Colors - White + Red + Navy */
-  --color-primary: #D32F2F;
+  --color-primary: #C62828;
   --color-primary-dark: #B71C1C;
-  --color-primary-light: #EF5350;
+  --color-primary-light: #FF8A80;
   --color-secondary: #1B3A5C;
   --color-secondary-light: #2A5280;
   --color-secondary-dark: #0F2744;
@@ -13,10 +13,10 @@
   --color-background-alt: #F8FAFB;
   --color-background-dark: #F0F4F8;
   --color-foreground: #1B3A5C;
-  --color-muted: #5A7A9A;
+  --color-muted: #4F6D8C;
   --color-border: #E2E8F0;
   --color-success: #2E7D32;
-  --color-whatsapp: #25D366;
+  --color-whatsapp: #15803D;
 
   /* Font */
   --font-sans: "Inter", sans-serif;

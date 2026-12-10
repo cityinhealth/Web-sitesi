@@ -1,34 +1,34 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { BlogPostData } from "@/lib/data/all-blog-posts";
 
-export default function BlogListClient({ posts }: { posts: BlogPostData[] }) {
-    const searchParams = useSearchParams();
-    const router = useRouter();
-    const urlCategory = searchParams.get("kategori");
+// Liste icin yalnizca kart alanlari gonderilir (tam icerik degil).
+export type BlogListItem = Pick<BlogPostData, "slug" | "title" | "excerpt" | "category" | "date" | "readTime" | "coverImage" | "tags">;
 
-    const [selectedCategory, setSelectedCategory] = useState<string>(urlCategory || "all");
+export default function BlogListClient({ posts }: { posts: BlogListItem[] }) {
+    // Liste sunucuda "Tümü" olarak hazir gelir; ?kategori= parametresi
+    // hidrasyondan sonra okunur. Boylece sayfa statik kalir ve
+    // yukleniyor ekranindan kaynaklanan kayma (CLS) olusmaz.
+    const [selectedCategory, setSelectedCategory] = useState<string>("all");
     const [searchQuery, setSearchQuery] = useState<string>("");
 
     useEffect(() => {
-        if (urlCategory) {
-            setSelectedCategory(urlCategory);
-        } else {
-            setSelectedCategory("all");
-        }
-    }, [urlCategory]);
+        const readUrl = () => {
+            const cat = new URLSearchParams(window.location.search).get("kategori");
+            setSelectedCategory(cat || "all");
+        };
+        readUrl();
+        window.addEventListener("popstate", readUrl);
+        return () => window.removeEventListener("popstate", readUrl);
+    }, []);
 
     const handleSelectCategory = (cat: string) => {
         setSelectedCategory(cat);
-        if (cat === "all") {
-            router.push("/blog", { scroll: false });
-        } else {
-            router.push(`/blog?kategori=${encodeURIComponent(cat)}`, { scroll: false });
-        }
+        const url = cat === "all" ? "/blog" : `/blog?kategori=${encodeURIComponent(cat)}`;
+        window.history.pushState(null, "", url);
     };
 
     const categories = Array.from(new Set(posts.map((p) => p.category)));
@@ -131,6 +131,7 @@ export default function BlogListClient({ posts }: { posts: BlogPostData[] }) {
                                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                                         sizes="(max-width: 768px) 100vw, 50vw"
                                         priority
+                                        fetchPriority="high"
                                     />
                                     <div className="absolute top-4 left-4">
                                         <span className="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full shadow-md">
@@ -177,7 +178,7 @@ export default function BlogListClient({ posts }: { posts: BlogPostData[] }) {
 
                         {selectedCategory !== "all" && (
                             <button
-                                onClick={() => setSelectedCategory("all")}
+                                onClick={() => handleSelectCategory("all")}
                                 className="text-xs sm:text-sm font-semibold text-primary hover:underline cursor-pointer"
                             >
                                 Filtreyi Temizle (Tümünü Göster) →
@@ -231,7 +232,7 @@ export default function BlogListClient({ posts }: { posts: BlogPostData[] }) {
                             <h3 className="text-lg font-bold text-secondary mb-2">Aradığınız Kriterde Makale Bulunamadı</h3>
                             <p className="text-sm text-muted mb-6">Farklı bir kategori seçebilir veya arama terimini temizleyebilirsiniz.</p>
                             <button
-                                onClick={() => { setSelectedCategory("all"); setSearchQuery(""); }}
+                                onClick={() => { handleSelectCategory("all"); setSearchQuery(""); }}
                                 className="px-6 py-2.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-all text-sm cursor-pointer"
                             >
                                 Tüm Yazıları Göster

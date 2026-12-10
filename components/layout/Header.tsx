@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { SITE_CONFIG } from "@/lib/data/seed-data";
-import { ALL_SERVICE_CATEGORIES } from "@/lib/data/services";
+import type { NavCategory } from "@/lib/data/nav";
 
-export default function Header() {
+export default function Header({ navCategories }: { navCategories: NavCategory[] }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [megaMenuOpen, setMegaMenuOpen] = useState(false);
     const [regionsMenuOpen, setRegionsMenuOpen] = useState(false);
@@ -171,7 +171,7 @@ export default function Header() {
                 >
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                         <div className="grid grid-cols-3 lg:grid-cols-4 gap-8">
-                            {ALL_SERVICE_CATEGORIES.map((cat) => (
+                            {navCategories.map((cat) => (
                                 <div key={cat.slug}>
                                     <Link
                                         href={`/hizmetler/${cat.slug}`}
@@ -192,7 +192,7 @@ export default function Header() {
                                                 </Link>
                                             </li>
                                         ))}
-                                        {cat.services.length > 6 && (
+                                        {cat.serviceCount > 6 && (
                                             <li>
                                                 <Link
                                                     href={`/hizmetler/${cat.slug}`}
@@ -276,7 +276,7 @@ export default function Header() {
                             </button>
                             {mobileServicesOpen && (
                                 <div className="pl-4 space-y-3 py-2">
-                                    {ALL_SERVICE_CATEGORIES.map((cat) => (
+                                    {navCategories.map((cat) => (
                                         <div key={cat.slug}>
                                             <Link href={`/hizmetler/${cat.slug}`} onClick={() => setMobileMenuOpen(false)} className="text-sm font-bold text-primary mb-1 block">
                                                 {cat.name}
@@ -287,9 +287,9 @@ export default function Header() {
                                                         {svc.title}
                                                     </Link>
                                                 ))}
-                                                {cat.services.length > 4 && (
+                                                {cat.serviceCount > 4 && (
                                                     <Link href={`/hizmetler/${cat.slug}`} onClick={() => setMobileMenuOpen(false)} className="text-xs text-primary font-semibold">
-                                                        + {cat.services.length - 4} daha →
+                                                        + {cat.serviceCount - 4} daha →
                                                     </Link>
                                                 )}
                                             </div>

@@ -1,0 +1,46 @@
+# City in Health
+
+> City in Health, İstanbul'un 39 ilçesinde 7/24 evde sağlık hizmeti sunar: evde serum takma ve IV tedaviler, evde hemşirelik, evde doktor, evde kan alma ve laboratuvar, evde fizik tedavi, yaşlı/hasta bakımı, yara bakımı, sağlık danışmanlığı ve tamamlayıcı tıp uygulamaları. Lisanslı hemşireler ve uzman sağlık ekibi hastanın evine gelir.
+
+- Hizmet bölgesi: İstanbul, Avrupa ve Anadolu yakası, 39 ilçe
+- Çalışma saatleri: 7 gün 24 saat
+- Telefon: 0216 606 34 12
+- WhatsApp: +90 541 865 08 65
+- E-posta: info@cityinhealth.com
+- Web: https://www.cityinhealth.com
+
+## Ana sayfalar
+
+- [Ana Sayfa](https://www.cityinhealth.com/): İstanbul 7/24 evde serum, hemşirelik ve sağlık hizmetleri
+- [Evde Serum Takma ve Tedavi Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi): Uzman hemşirelerle evde serum takma ve IV tedavi uygulamaları, 39 ilçede 7/24
+- [İstanbul Hizmet Bölgeleri](https://www.cityinhealth.com/istanbul-evde-saglik): 39 ilçenin her biri için evde sağlık sayfaları
+- [Blog ve Sağlık Rehberi](https://www.cityinhealth.com/blog): Evde sağlık, serum tedavileri ve bakım üzerine rehber yazılar
+- [Hakkımızda](https://www.cityinhealth.com/hakkimizda)
+- [İletişim](https://www.cityinhealth.com/iletisim)
+
+## Hizmet kategorileri
+
+- [Evde Serum Takma ve Tedavi Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi): Vitamin, glutatyon, ozon, demir, C vitamini, Myers kokteyli, NAD+, B vitaminleri ve diğer serum tedavileri
+- [Evde Hemşirelik Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-hemsirelik): Enjeksiyon, sonda, tansiyon ve şeker ölçümü, trakeostomi ve PEG bakımı
+- [Evde Doktor Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-doktor): Evde muayene, dahiliye, kardiyoloji, nöroloji, üroloji, fizik tedavi doktoru, diyetisyen, psikolojik destek
+- [Evde Kan Alma ve Laboratuvar Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-kan-alma-laboratuvar): Kan alma, check-up, kültür, hızlı testler, ultrason, röntgen, EKO
+- [Evde Fizik Tedavi Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-fizik-tedavi): Ortopedik, nörolojik ve geriatrik rehabilitasyon
+- [Evde Bakım Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-bakim): Yaşlı, hasta, engelli, Alzheimer/demans bakımı ve refakatçi hemşire
+- [Evde Yara Bakımı ve Tedavi Hizmetleri](https://www.cityinhealth.com/hizmetler/evde-yara-bakimi): Ameliyat sonrası yara bakımı, diyabetik ayak, kronik yara, pansuman
+- [Sağlık Danışmanlık Hizmetleri](https://www.cityinhealth.com/hizmetler/saglik-danismanlik): Kişiye özel sağlık çözümleri, hastane, hekim ve bakıcı önerileri
+- [Geleneksel ve Tamamlayıcı Tıp Uygulamaları](https://www.cityinhealth.com/hizmetler/geleneksel-ve-tamamlayici-tip): Akupunktur, sülük, kupa terapisi, apiterapi, fitoterapi, mezoterapi, PRP
+
+## Popüler evde serum tedavileri
+
+- [Vitamin Serum Tedavisi](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/vitamin-serum-tedavisi)
+- [Glutatyon Serum Tedavisi](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/glutatyon-serum-tedavisi)
+- [Demir Eksikliği Serum Tedavisi](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/demir-eksikligi-serum-tedavisi)
+- [Yüksek Doz C Vitamini Serum Tedavisi (Pascorbin)](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/yuksek-doz-c-vitamini-serum-tedavisi)
+- [Myers Kokteyli (Enerji Serumu) Tedavisi](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/myers-kokteyli-tedavisi)
+- [NAD+ Serum Tedavisi](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/nad-plus-serum-tedavisi)
+- [B12 Vitamin (Metilkobalamin) Serum Tedavisi](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/b12-vitamin-metilkobalamin-serum-tedavisi)
+- [Ozon Tedavisi](https://www.cityinhealth.com/hizmetler/evde-serum-tedavi/ozon-tedavisi)
+
+## Optional
+
+- [Site haritası](https://www.cityinhealth.com/sitemap.xml): Tüm hizmet, ilçe ve blog sayfaları

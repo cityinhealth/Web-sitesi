@@ -14,7 +14,7 @@ export const BLOG_POSTS_PART4: BlogPostData[] = [
         tags: ["evde serum", "serum taktırma", "IV tedavi", "evde sağlık", "vitamin serum"],
         content: `## Evde Serum Taktırmanın 10 Faydası ve Dikkat Edilmesi Gerekenler
 
-Yorgunluk, dehidrasyon, vitamin eksikliği ya da gribal enfeksiyon... Bunların hepsi, vücudun hızla takviye edilmesi gereken durumlar arasında yer alıyor. Geleneksel yöntemde aklımıza hemen hastaneye gitmek geliyor; uzun bekleme süreleri, kalabalık poliklinikler ve yoğun tempo. Oysa günümüzde **evde serum taktırma hizmeti**, hem daha konforlu hem de daha güvenli bir alternatif olarak öne çıkıyor.
+Yorgunluk, dehidrasyon, vitamin eksikliği ya da gribal enfeksiyon... Bunların hepsi, vücudun hızla takviye edilmesi gereken durumlar arasında yer alıyor. Geleneksel yöntemde aklımıza hemen hastaneye gitmek geliyor; uzun bekleme süreleri, kalabalık poliklinikler ve yoğun tempo. Oysa günümüzde **[evde serum](/hizmetler/evde-serum-tedavi) taktırma hizmeti**, hem daha konforlu hem de daha güvenli bir alternatif olarak öne çıkıyor.
 
 Bu yazıda, **evde serum taktırmanın 10 önemli faydasını**, dikkat edilmesi gereken noktaları, sürecin nasıl işlediğini ve sıkça sorulan soruların yanıtlarını bulacaksınız. İstanbul'un 39 ilçesinde **7/24 evde sağlık hizmeti** sunan **City in Health** olarak, bu konuda bilmeniz gereken her şeyi sizin için derledik.
 

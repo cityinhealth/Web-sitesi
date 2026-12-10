@@ -11,6 +11,8 @@ export interface ServiceDataItem {
     meta_title: string;
     meta_description: string;
     content_html?: string;
+    /** Sayfaya ozel SSS (FAQPage schema dahil). Varsa genel SSS'lerden once gosterilir. */
+    faqs?: { question: string; answer: string }[];
 }
 
 export interface ServiceCategoryData {

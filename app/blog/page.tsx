@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ALL_BLOG_POSTS } from "@/lib/data/all-blog-posts";
@@ -48,14 +47,11 @@ export default function BlogPage() {
             </section>
 
             {/* Interactive Blog List with Category Filtering & Search */}
-            <Suspense fallback={
-                <div className="py-20 text-center text-muted">
-                    <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent mb-3" />
-                    <p>Yazılar yükleniyor...</p>
-                </div>
-            }>
-                <BlogListClient posts={ALL_BLOG_POSTS} />
-            </Suspense>
+            <BlogListClient
+                posts={ALL_BLOG_POSTS.map(({ slug, title, excerpt, category, date, readTime, coverImage, tags }) => ({
+                    slug, title, excerpt, category, date, readTime, coverImage, tags,
+                }))}
+            />
         </>
     );
 }

@@ -193,10 +193,10 @@ export default function Footer() {
             {/* Bottom Bar */}
             <div className="border-t border-white/10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <p className="text-xs text-white/40">
+                    <p className="text-xs text-white/60">
                         © {new Date().getFullYear()} City in Health. Tüm hakları saklıdır.
                     </p>
-                    <div className="flex items-center gap-4 text-xs text-white/40">
+                    <div className="flex items-center gap-4 text-xs text-white/60">
                         <Link href="/gizlilik-politikasi" className="hover:text-white/60 transition-colors">Gizlilik Politikası</Link>
                         <Link href="/kullanim-kosullari" className="hover:text-white/60 transition-colors">Kullanım Koşulları</Link>
                         <Link href="/kvkk" className="hover:text-white/60 transition-colors">KVKK</Link>
