@@ -2,7 +2,9 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { ISTANBUL_MAP_DATA } from "@/lib/data/istanbul-map-data";
+
+type District = { slug: string; name: string };
+type DistrictPath = District & { d: string };
 
 const SERVICES = [
   { icon: "💉", label: "Evde Serum Tedavisi" },
@@ -50,7 +52,10 @@ function shuffle<T>(a: T[]): T[] {
   return s;
 }
 
-export default function IstanbulMap() {
+// Harita yollari (~216KB) ana JS paketinde degil; harita ekrana yaklasinca
+// ayri bir parca olarak yuklenir. Ilce isimleri/linkleri sunucudan gelir.
+export default function IstanbulMap({ districts }: { districts: District[] }) {
+  const [paths, setPaths] = useState<DistrictPath[] | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const pathMap = useRef(new Map<string, SVGPathElement>());
   const orderRef = useRef<string[]>([]);
@@ -67,13 +72,13 @@ export default function IstanbulMap() {
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
   const activeSlug = userActive ? hoverSlug : autoSlug;
-  const activeData = activeSlug ? ISTANBUL_MAP_DATA.find((d) => d.slug === activeSlug) : null;
+  const activeData = activeSlug ? districts.find((d) => d.slug === activeSlug) : null;
   const activeCentroid = activeSlug ? centroids.get(activeSlug) || null : null;
 
   useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || !paths) return;
     const t = setTimeout(() => {
       const m = new Map<string, { x: number; y: number; w: number; h: number }>();
       pathMap.current.forEach((el, slug) => {
@@ -90,7 +95,7 @@ export default function IstanbulMap() {
       if (m.size > 0) setCentroids(m);
     }, 300);
     return () => clearTimeout(t);
-  }, [mounted]);
+  }, [mounted, paths]);
 
   // Font size based on district area
   const labelSize = (info: { w: number; h: number }) => {
@@ -109,20 +114,33 @@ export default function IstanbulMap() {
       ([e]) => setInView(e.isIntersecting),
       { threshold: 0.15 },
     );
-    if (wrapRef.current) io.observe(wrapRef.current);
-    return () => io.disconnect();
+    let loaded = false;
+    const loader = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || loaded) return;
+        loaded = true;
+        loader.disconnect();
+        import("@/lib/data/istanbul-map-data").then((m) => setPaths(m.ISTANBUL_MAP_DATA));
+      },
+      { rootMargin: "600px 0px" },
+    );
+    if (wrapRef.current) {
+      io.observe(wrapRef.current);
+      loader.observe(wrapRef.current);
+    }
+    return () => { io.disconnect(); loader.disconnect(); };
   }, [mounted]);
 
   // Auto-cycle engine (simple setInterval, no rAF or viewBox tricks)
   const startCycle = useCallback(() => {
     if (ivRef.current) clearInterval(ivRef.current);
     if (!orderRef.current.length || idxRef.current >= orderRef.current.length) {
-      orderRef.current = shuffle(ISTANBUL_MAP_DATA.map((d) => d.slug));
+      orderRef.current = shuffle(districts.map((d) => d.slug));
       idxRef.current = 0;
     }
     const tick = () => {
       if (idxRef.current >= orderRef.current.length) {
-        orderRef.current = shuffle(ISTANBUL_MAP_DATA.map((d) => d.slug));
+        orderRef.current = shuffle(districts.map((d) => d.slug));
         idxRef.current = 0;
       }
       setAutoSlug(orderRef.current[idxRef.current]);
@@ -130,7 +148,7 @@ export default function IstanbulMap() {
     };
     tick();
     ivRef.current = setInterval(tick, CYCLE_MS);
-  }, []);
+  }, [districts]);
 
   const stopCycle = useCallback(() => {
     if (ivRef.current) { clearInterval(ivRef.current); ivRef.current = null; }
@@ -171,7 +189,8 @@ export default function IstanbulMap() {
       <div className="flex flex-col lg:flex-row gap-5 items-stretch">
         {/* ── MAP ── */}
         <div className="flex-1 min-w-0 relative rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
-          <svg
+          {!paths && <div className="w-full" style={{ aspectRatio: "74 / 42", maxHeight: "520px" }} aria-hidden="true" />}
+          {paths && <svg
             viewBox="73 31 74 42"
             className="w-full h-auto"
             xmlns="http://www.w3.org/2000/svg"
@@ -183,7 +202,7 @@ export default function IstanbulMap() {
               <filter id="ts"><feDropShadow dx="0" dy="0.06" stdDeviation="0.12" floodColor="#000" floodOpacity="0.25" /></filter>
             </defs>
 
-            {ISTANBUL_MAP_DATA.map((d) => {
+            {paths.map((d) => {
               const active = activeSlug === d.slug;
               return (
                 <Link key={d.slug} href={`/istanbul-evde-saglik/${d.slug}`}>
@@ -215,7 +234,7 @@ export default function IstanbulMap() {
             )}
 
             {/* District name labels - always visible */}
-            {mounted && centroids.size > 0 && ISTANBUL_MAP_DATA.map((d) => {
+            {mounted && centroids.size > 0 && paths.map((d) => {
               const c = centroids.get(d.slug);
               if (!c) return null;
               const active = activeSlug === d.slug;
@@ -263,7 +282,7 @@ export default function IstanbulMap() {
                 </g>
               );
             })}
-          </svg>
+          </svg>}
         </div>
 
         {/* ── INFO CARD ── */}
@@ -336,7 +355,7 @@ export default function IstanbulMap() {
       {/* Mobile list */}
       <div className="mt-6 sm:hidden">
         <div className="grid grid-cols-2 gap-2">
-          {ISTANBUL_MAP_DATA.map((d) => (
+          {districts.map((d) => (
             <Link
               key={d.slug}
               href={`/istanbul-evde-saglik/${d.slug}`}

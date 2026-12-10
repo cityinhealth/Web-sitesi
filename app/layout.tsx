@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import StickyWhatsApp from "@/components/ui/StickyWhatsApp";
 import StickyPhoneBar from "@/components/ui/StickyPhoneBar";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import { getNavCategories } from "@/lib/data/nav";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -93,7 +94,7 @@ export default function RootLayout({
         <SchemaMarkup type="MedicalOrganization" />
       </head>
       <body className="font-sans antialiased min-h-screen flex flex-col pb-16 sm:pb-14">
-        <Header />
+        <Header navCategories={getNavCategories()} />
         <main className="flex-1">{children}</main>
         <Footer />
         <StickyPhoneBar />

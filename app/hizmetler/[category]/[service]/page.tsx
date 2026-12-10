@@ -113,6 +113,7 @@ export default async function ServicePage({ params }: { params: Promise<{ catego
                                             height={210}
                                             className="w-full h-auto"
                                             priority
+                                            fetchPriority="high"
                                             sizes="(max-width: 768px) 100vw, 280px"
                                         />
                                     </div>

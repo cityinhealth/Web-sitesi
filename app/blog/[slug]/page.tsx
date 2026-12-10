@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {/* Hero */}
             <section className="relative">
                 <div className="relative h-[350px] sm:h-[420px] overflow-hidden">
-                    <Image src={post.coverImage} alt={post.title} fill className="object-cover" sizes="100vw" priority />
+                    <Image src={post.coverImage} alt={post.title} fill className="object-cover" sizes="100vw" priority fetchPriority="high" />
                     <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/60 to-transparent" />
                 </div>
                 <div className="absolute bottom-0 inset-x-0">
@@ -147,12 +147,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
                                         // 3. Lists (Simple)
                                         html = html.replace(/^\- (.*$)/gm, '<li>$1</li>');
-                                        html = html.replace(/^(\d+)\. (.*$)/gm, '<li>$2</li>');
+                                        html = html.replace(/^(\d+)\. (.*$)/gm, '<oli>$2</oli>');
+                                        // Ardışık <li> satırlarını <ul>/<ol> içine al (geçerli HTML + erişilebilirlik)
+                                        html = html.replace(/(?:^<li>.*<\/li>(?:\n|$))+/gm, (m) => `<ul>${m.trim()}</ul>\n`);
+                                        html = html.replace(/(?:^<oli>.*<\/oli>(?:\n|$))+/gm, (m) => `<ol>${m.trim().replace(/<(\/?)oli>/g, '<$1li>')}</ol>\n`);
 
-                                        // 4. Paragraphs (Ensure we don't wrap tables again)
+                                        // 4. Paragraphs (Ensure we don't wrap tables or lists again)
                                         const blocks = html.split('\n\n');
                                         return blocks.map(block => {
-                                            if (block.startsWith('<div') || block.startsWith('<h') || block.startsWith('<li')) return block;
+                                            if (block.startsWith('<div') || block.startsWith('<h')) return block;
+                                            if (block.includes('<ul>') || block.includes('<ol>')) {
+                                                // Metin + liste karışık blok: liste dışındaki kısımları paragraf yap
+                                                return block.split(/(<[uo]l>[\s\S]*?<\/[uo]l>)/).map(part => {
+                                                    const t = part.trim();
+                                                    if (!t) return '';
+                                                    return /^<[uo]l>/.test(t) ? t : `<p>${t}</p>`;
+                                                }).join('');
+                                            }
                                             return `<p>${block}</p>`;
                                         }).join('');
                                     })(post.content)

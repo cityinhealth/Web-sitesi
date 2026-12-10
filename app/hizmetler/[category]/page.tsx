@@ -57,6 +57,8 @@ function ServiceCard({
                     height={300}
                     className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-105"
                     loading={index < 4 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : undefined}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 />
             </div>
             <div className="p-2 sm:p-3 flex flex-col flex-1 min-w-0">

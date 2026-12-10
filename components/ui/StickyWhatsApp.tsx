@@ -116,7 +116,7 @@ export default function StickyWhatsApp() {
 
                 {/* Notification badge */}
                 {!isExpanded && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg z-10 animate-bounce">
+                    <span aria-hidden="true" className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg z-10 animate-bounce">
                         1
                     </span>
                 )}

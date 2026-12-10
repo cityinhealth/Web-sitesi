@@ -242,7 +242,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ ilce:
                                                         {item.title}
                                                     </span>
                                                 </div>
-                                                <span className="text-muted/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all text-xs flex-shrink-0 ml-1">
+                                                <span className="text-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all text-xs flex-shrink-0 ml-1">
                                                     →
                                                 </span>
                                             </Link>

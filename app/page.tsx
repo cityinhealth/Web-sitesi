@@ -5,6 +5,7 @@ import IstanbulMap from "@/components/ui/IstanbulMap";
 import { SERVICE_CATEGORIES, ISTANBUL_DISTRICTS, SITE_CONFIG } from "@/lib/data/seed-data";
 import { ALL_BLOG_POSTS } from "@/lib/data/all-blog-posts";
 import { ALL_SERVICE_CATEGORIES } from "@/lib/data/services";
+import { ISTANBUL_MAP_DATA } from "@/lib/data/istanbul-map-data";
 
 const TEAM_IMAGE = "/images/teyze.png";
 const CARE_IMAGE = "/images/evdepansuman.png";
@@ -18,7 +19,7 @@ export default function HomePage() {
       <section className="relative bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 w-full">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="animate-fade-in order-1">
+            <div className="order-1">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary text-sm mb-6 font-medium">
                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow" />
                 7/24 İstanbul Genelinde Hizmet
@@ -246,7 +247,7 @@ export default function HomePage() {
             <p className="text-muted max-w-2xl mx-auto">Haritada ilçenizin üzerine gelerek sunduğumuz hizmetleri görüntüleyin. Tıklayarak ilçenize özel sağlık hizmetleri sayfasına ulaşın.</p>
           </div>
           <div className="bg-white rounded-2xl border border-border p-4 sm:p-8 card-shadow">
-            <IstanbulMap />
+            <IstanbulMap districts={ISTANBUL_MAP_DATA.map(({ slug, name }) => ({ slug, name }))} />
           </div>
         </div>
       </section>
